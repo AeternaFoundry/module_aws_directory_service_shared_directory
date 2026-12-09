@@ -10,6 +10,8 @@ Optional:
     - method
     - notes
     - region
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -21,6 +23,9 @@ EOT
       id   = string
       type = optional(string)
     })
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
   # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
